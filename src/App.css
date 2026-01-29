@@ -1,80 +1,455 @@
-/* General Styling */
-body {
+/* =================================================================== */
+/* --- 1. GLOBAL STYLES & THEME --- */
+/* =================================================================== */
+
+/* --- Import Sharp Font: Poppins --- */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+/* --- Light Theme Color Palette --- */
+:root {
+  --primary-bg: #FFFFFF;
+  --secondary-bg: #F8F9FA;
+  --header-bg: rgba(255, 255, 255, 0.85);
+  --border-color: #DEE2E6;
+  --text-primary: #212529;
+  --text-secondary: #6C757D;
+  --accent-color: #0D6EFD; /* A professional blue */
+  --accent-hover: rgba(13, 110, 253, 0.1);
+}
+
+* {
+  box-sizing: border-box;
   margin: 0;
   padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
   font-family: 'Poppins', sans-serif;
-  background-color: #d9dde3; /* Light darker background */
-  color: #333;
+  background-color: var(--primary-bg);
+  color: var(--text-primary);
+  line-height: 1.6;
 }
 
-/* Container Styling */
-.container {
-  width:90%;
-  max-width: 1200px;
+main {
+  padding: 0 2rem;
+}
+
+.page-container {
+  max-width: 1100px;
   margin: 0 auto;
-  padding: 20px;
-  background-color: #0c131f; /* Light darker container */
-  border-radius: 12px;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-}
-
-/* Header Styling */
-header {
-  position: sticky;  /* Makes the header stick while scrolling */
-  top: 0;            /* Stick to the top of the viewport */
-  width: 100%;
-  background: #0c131f; /* Most Darker Black */
-  color: white;
-  padding: 15px 0;
+  padding: 6rem 0;
   text-align: center;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
-  z-index: 1000; /* Ensures it's above other elements */
 }
 
+.section-title {
+  font-size: 2.8rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 3rem;
+  position: relative;
+}
+.section-title::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 4px;
+  background: var(--accent-color);
+  border-radius: 2px;
+}
 
-/* Navigation Links */
+/* =================================================================== */
+/* --- 2. HEADER --- */
+/* =================================================================== */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  width: 100%;
+  padding: 1rem 2.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: var(--header-bg);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border-color);
+  transition: all 0.3s ease-in-out;
+}
+
+.logo a {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  text-decoration: none;
+}
+/* --- In the HEADER section of App.css --- */
+
+.logo a:hover { 
+  /* The color property is removed to allow the gradient to show */
+}
+
 nav ul {
   display: flex;
-  justify-content: center;
-  gap: 20px;
+  align-items: center;
+  gap: 2rem;
   list-style: none;
-  padding: 0;
 }
-
 nav a {
-  color: white;
+  color: var(--text-primary);
   text-decoration: none;
+  font-size: 1rem;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+nav a:hover { color: var(--accent-color); }
+
+.download-resume {
+  background: var(--accent-color);
+  color: #FFFFFF;
+  font-weight: 500;
+  padding: 0.6rem 1rem;
+  border: 1px solid var(--accent-color);
+  border-radius: 6px;
+  transition: all 0.3s ease;
+}
+.download-resume:hover {
+  background: #FFFFFF;
+  color: var(--accent-color);
+}
+
+.hamburger-btn { display: none; }
+
+/* =================================================================== */
+/* --- 3. ABOUT --- */
+/* =================================================================== */
+#about {
+  background-color: var(--secondary-bg);
+  padding-top: 7rem;
+  padding-bottom: 7rem;
+}
+.profile-image {
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid var(--accent-color);
+  margin-bottom: 1.5rem;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+.page-title {
+  font-size: 3rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+.page-subtitle {
+  font-size: 1.5rem;
+  color: var(--text-secondary);
+  font-weight: 400;
+  margin-bottom: 2.5rem;
+}
+.highlight { color: var(--accent-color); }
+
+.about-content {
   font-size: 1.1rem;
-  transition: color 0.3s ease-in-out;
+  color: var(--text-secondary);
+  text-align: left;
+  padding: 2rem;
+  background: var(--primary-bg);
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  max-width: 750px;
+  margin: 0 auto;
 }
 
-nav a:hover {
-  color: #FBBF24; /* Yellow on hover */
+/* =================================================================== */
+/* --- 4. SKILLS --- */
+/* =================================================================== */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+.skill-card {
+  background: var(--primary-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 2rem;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+.skill-card:hover {
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+.skill-category {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 1.5rem;
+}
+.skill-list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: center;
+}
+.skill-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: var(--secondary-bg);
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  color: var(--text-secondary);
+  font-weight: 500;
+  border: 1px solid var(--border-color);
+}
+.skill-icon {
+  font-size: 1.5rem;
+  color: var(--accent-color);
 }
 
-/* Main Content */
-main {
+/* =================================================================== */
+/* --- 5. PROJECTS --- */
+/* =================================================================== */
+/* --- 5. PROJECTS --- */
+/* =================================================================== */
+#projects {
+  background-color: var(--secondary-bg);
+}
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 1.5rem;
+}
+
+.project-card {
+    background: var(--primary-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    overflow: hidden; /* Important for keeping image corners rounded */
+}
+
+.project-card:hover {
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+    border-color: var(--accent-color);
+}
+
+.project-image-container {
+    width: 100%;
+    aspect-ratio: 16 / 9; /* Creates a consistent widescreen image ratio */
+    overflow: hidden;
+}
+
+.project-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Ensures the image covers the container without distortion */
+    transition: transform 0.4s ease;
+}
+
+.project-card:hover .project-image {
+    transform: scale(1.05); /* Adds a subtle zoom effect on hover */
+}
+
+.project-content {
+    padding: 1.25rem;
+    text-align: left;
+}
+
+.project-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.75rem;
+}
+
+.project-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.project-github-link {
+    font-size: 1.5rem;
+    color: var(--text-secondary);
+    transition: color 0.3s ease;
+}
+
+.project-github-link:hover {
+    color: var(--accent-color);
+}
+
+.project-description {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    margin-bottom: 1rem;
+    min-height: 45px; /* Helps align cards with different description lengths */
+}
+
+.project-tech-list {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.project-tech-list li {
+    background-color: var(--accent-hover);
+    color: var(--accent-color);
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+}
+/* =================================================================== */
+/* --- 6. CONTACT --- */
+/* =================================================================== */
+.contact-info {
+  font-size: 1.1rem;
+  margin-bottom: 2.5rem;
+  color: var(--text-secondary);
+}
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  max-width: 700px;
+  margin: 0 auto;
+  background: var(--secondary-bg);
+  padding: 2.5rem;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+}
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 1rem;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  background-color: var(--primary-bg);
+  color: var(--text-primary);
+  font-size: 1rem;
+  outline: none;
+  transition: all 0.3s ease;
+}
+.contact-form input:focus,
+.contact-form textarea:focus {
+  border-color: var(--accent-color);
+  box-shadow: 0 0 0 3px var(--accent-hover);
+}
+.contact-form textarea { min-height: 150px; }
+.contact-form button {
+  background: var(--accent-color);
+  color: #FFFFFF;
+  font-weight: 500;
+  padding: 1rem;
+  border: 1px solid var(--accent-color);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.contact-form button:hover {
+  background-color: #0B5ED7; /* A slightly darker blue */
+  border-color: #0B5ED7;
+}
+.contact-status {
+  margin-top: 1rem;
+  font-weight: 500;
+}
+
+/* =================================================================== */
+/* --- 7. FOOTER --- */
+/* =================================================================== */
+.footer {
+  padding: 3rem 1rem;
   text-align: center;
-  padding: 40px 20px;
+  background-color: var(--secondary-bg);
+  border-top: 1px solid var(--border-color);
+}
+.social-media {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  margin-bottom: 1.5rem;
+}
+.social-media a {
+  font-size: 1.75rem;
+  color: var(--text-secondary);
+  transition: all 0.3s ease;
+}
+.social-media a:hover {
+  color: var(--accent-color);
+  transform: translateY(-5px);
+}
+.footer-text {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
 }
 
+/* =================================================================== */
+/* --- 8. RESPONSIVE DESIGN --- */
+/* =================================================================== */
+@media (max-width: 768px) {
+  main { padding: 0 1rem; }
 
+  .hamburger-btn {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    width: 2rem;
+    height: 2rem;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    z-index: 110;
+  }
+  .hamburger-line {
+    width: 2rem;
+    height: 0.2rem;
+    background: var(--text-primary);
+    border-radius: 10px;
+    transition: all 0.3s linear;
+    position: relative;
+    transform-origin: 1px;
+  }
 
+  nav {
+    display: none;
+    position: fixed;
+    top: 0;
+    right: 0;
+    height: 100vh;
+    width: min(75vw, 400px);
+    background-color: var(--secondary-bg);
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transform: translateX(100%);
+    transition: transform 0.3s ease-in-out;
+    border-left: 1px solid var(--border-color);
+    box-shadow: -10px 0 30px rgba(0,0,0,0.1);
+  }
+  nav.show-menu {
+    display: flex;
+    transform: translateX(0);
+  }
+  nav ul {
+    flex-direction: column;
+    gap: 2.5rem;
+  }
 
-
-
-
-
-
-.skills-box:hover {
-  transform: scale(1.05);
-}
-
-/* Footer */
-footer {
-  text-align: center;
-  padding: 20px;
-  background: #000000; /* Most Darker Black */
-  color: white;
-  margin-top: 40px;
+  header.menu-active .hamburger-line:nth-child(1) { transform: rotate(45deg); }
+  header.menu-active .hamburger-line:nth-child(2) { opacity: 0; }
+  header.menu-active .hamburger-line:nth-child(3) { transform: rotate(-45deg); }
 }
